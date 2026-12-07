@@ -378,6 +378,32 @@ body{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/20
 [data-off="1"]{display:none!important}
 @media (max-width:640px){nav[data-nav]>div{visibility:hidden}}
 
+/* ── Responsive (celular) ── */
+.mnav{display:none;position:static}
+.mnav summary{list-style:none;cursor:pointer;width:44px;height:44px;border-radius:50%;display:grid;place-content:center;gap:6px;border:1px solid currentColor;border-color:color-mix(in srgb,currentColor 35%,transparent);-webkit-tap-highlight-color:transparent}
+.mnav summary::-webkit-details-marker{display:none}
+.mnav summary span{display:block;width:18px;height:1.8px;border-radius:2px;background:currentColor;transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.mnav[open] summary span:nth-child(1){transform:translateY(3.9px) rotate(45deg)}
+.mnav[open] summary span:nth-child(2){transform:translateY(-3.9px) rotate(-45deg)}
+.mnav-panel{position:absolute;left:0;right:0;top:calc(100% + 10px);display:grid;gap:2px;padding:14px;border-radius:28px;background:color-mix(in srgb,var(--color-bg) 94%,transparent);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);box-shadow:var(--shadow-lg);border:1px solid rgba(69,64,21,.1);animation:mnav-in .35s cubic-bezier(.2,.7,.2,1)}
+.mnav-panel a{display:block;padding:12px 14px;border-radius:18px;font-family:var(--font-heading);font-size:24px;line-height:1.15;color:var(--color-accent-900)!important}
+.mnav-panel a:active{background:color-mix(in srgb,var(--color-accent) 10%,transparent)}
+@keyframes mnav-in{from{opacity:0;transform:translateY(-8px)}}
+@media (max-width:640px){
+  .mnav{display:block;margin-left:-20px}
+  nav[data-nav]{padding:8px 8px 8px 20px!important;gap:28px!important}
+  .cb-doors{gap:10px!important}
+  .cb-door{gap:10px}
+  .cb-door-name{font-size:16px!important;letter-spacing:-.01em}
+  .foot-note{text-align:left!important}
+}
+@media (max-width:760px){
+  [data-parallax]{transform:none!important}
+}
+@media (max-aspect-ratio:4/5){
+  [data-hero-img]{inset:auto 0 0 0!important;height:132%!important;object-position:50% 100%!important}
+}
+
 /* ── Cabañas: puertas + recorrido horizontal fijado al scroll ── */
 .cb{position:relative;isolation:isolate;padding:clamp(24px,4vw,56px) 0 0}
 .cb-head{max-width:1240px;margin:0 auto;padding:0 clamp(20px,5vw,64px);display:flex;flex-wrap:wrap;gap:24px 64px;align-items:end;justify-content:space-between}
@@ -496,6 +522,16 @@ body{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/20
     <a href="#ubicacion" style="color:inherit">Ubicación</a>
   </div>
   <a href="#reservar" class="btn btn-primary" style="flex:none">Reservar</a>
+  <details class="mnav" data-mnav="1">
+    <summary aria-label="Menú"><span></span><span></span></summary>
+    <div class="mnav-panel">
+      <a href="#cabanas">Las cabañas</a>
+      <a href="#habitaciones">Habitaciones</a>
+      <a href="#afuera">Afuera</a>
+      <a href="#ubicacion">Ubicación</a>
+      <a href="#reservar">Reservar</a>
+    </div>
+  </details>
 </nav>
 
 <section id="inicio" data-hero="1" style="position:relative;height:100vh;min-height:620px;overflow:hidden;background:var(--color-accent-900)">
@@ -772,7 +808,7 @@ body{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/20
     </div>
     <div style="display:flex;flex-wrap:wrap;gap:24px;align-items:end;justify-content:space-between;margin-top:clamp(90px,12vw,160px);padding-top:32px;border-top:1px solid rgba(249,244,237,.16)">
       <div style="width:min(300px,60vw);aspect-ratio:1802/708;background:var(--color-accent-300);-webkit-mask:url(&quot;assets/logo-aires.png&quot;) left center/contain no-repeat;mask:url(&quot;assets/logo-aires.png&quot;) left center/contain no-repeat"></div>
-      <p style="margin:0;font-size:14px;line-height:1.6;color:var(--color-neutral-400);text-align:right">Cabaña Algarrobos · Villa La Bolsa, Córdoba, Argentina<br>© 2026 Aires Refugio Serrano</p>
+      <p class="foot-note" style="margin:0;font-size:14px;line-height:1.6;color:var(--color-neutral-400);text-align:right">Cabaña Algarrobos · Villa La Bolsa, Córdoba, Argentina<br>© 2026 Aires Refugio Serrano</p>
     </div>
   </div>
 </section>
@@ -845,6 +881,15 @@ class Component extends DCLogic {
         if (img) el.style.clipPath = 'inset(0% 0% 0% 0% round 0px)'; else el.style.transform = 'none';
       }), { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
       els.forEach(el => this.io.observe(el));
+    }
+
+    const mnav = document.querySelector('[data-mnav]');
+    if (mnav) {
+      this.onMnav = e => {
+        if (!mnav.open) return;
+        if (!mnav.contains(e.target) || e.target.closest('.mnav-panel a')) mnav.removeAttribute('open');
+      };
+      document.addEventListener('click', this.onMnav);
     }
 
     const cabSec = document.getElementById('cabanas');
@@ -996,6 +1041,7 @@ class Component extends DCLogic {
     this.io && this.io.disconnect();
     window.removeEventListener('scroll', this.onScroll, { capture: true });
     window.removeEventListener('resize', this.onScroll);
+    if (this.onMnav) document.removeEventListener('click', this.onMnav);
     if (this.onCabResize) {
       window.removeEventListener('resize', this.onCabResize);
       this.cabWide && this.cabWide.removeEventListener && this.cabWide.removeEventListener('change', this.onCabResize);
