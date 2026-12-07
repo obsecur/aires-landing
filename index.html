@@ -375,6 +375,111 @@ img{display:block}
 .sombra{position:absolute;z-index:-1;pointer-events:none;user-select:none;height:auto;opacity:.08;filter:blur(1.4px)}
 @media (max-width:760px){.sombra{opacity:.06}}
 body{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .36 0 0 0 0 .35 0 0 0 0 .09 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+[data-off="1"]{display:none!important}
+@media (max-width:640px){nav[data-nav]>div{visibility:hidden}}
+
+/* ── Cabañas: puertas + recorrido horizontal fijado al scroll ── */
+.cb{position:relative;isolation:isolate;padding:clamp(24px,4vw,56px) 0 0}
+.cb-head{max-width:1240px;margin:0 auto;padding:0 clamp(20px,5vw,64px);display:flex;flex-wrap:wrap;gap:24px 64px;align-items:end;justify-content:space-between}
+.cb-eyebrow{margin:0 0 18px;display:flex;align-items:center;gap:12px;font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--color-accent-600)}
+.cb-eyebrow::before{content:"";width:30px;height:1.5px;background:currentColor}
+.cb-head h2{margin:0;font-size:clamp(42px,5.8vw,84px);line-height:.98;color:var(--color-accent-900)}
+.cb-lead{margin:0;font-size:17px;line-height:1.7;color:var(--color-neutral-800);max-width:40ch}
+.cb-doors{max-width:1240px;margin:clamp(44px,6vw,80px) auto 0;padding:0 clamp(20px,5vw,64px) clamp(48px,6vw,88px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,3vw,48px);align-items:end}
+.cb-door{all:unset;box-sizing:border-box;cursor:pointer;display:grid;gap:14px;justify-items:center;text-align:center;-webkit-tap-highlight-color:transparent}
+.cb-door:nth-child(2) .cb-arch{aspect-ratio:3/4.4}
+.cb-arch{position:relative;display:block;width:100%;aspect-ratio:3/4;border-radius:999px 999px 28px 28px;overflow:hidden;background:var(--color-surface);transition:box-shadow .5s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+.cb-arch img{width:100%;height:100%;object-fit:cover;transition:transform 1.4s cubic-bezier(.2,.7,.2,1),filter .7s ease}
+.cb-arch::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 50%,rgba(49,46,9,.55));pointer-events:none}
+.cb-enter{position:absolute;z-index:1;left:50%;bottom:18px;translate:-50% 0;padding:8px 16px;border-radius:999px;font-size:13px;font-weight:600;white-space:nowrap;color:var(--color-accent-900);background:color-mix(in srgb,var(--color-bg) 82%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);opacity:0;transform:translateY(8px);transition:opacity .4s ease,transform .5s cubic-bezier(.2,.7,.2,1)}
+.cb-door[aria-pressed="false"] .cb-arch img{filter:saturate(.5) brightness(.94)}
+.cb-door:hover .cb-arch img{transform:scale(1.07);filter:none}
+.cb-door:hover .cb-arch{transform:translateY(-6px)}
+.cb-door:hover .cb-enter,.cb-door:focus-visible .cb-enter{opacity:1;transform:none}
+.cb-door[aria-pressed="true"] .cb-arch{box-shadow:0 0 0 3px var(--color-bg),0 0 0 5px var(--color-accent-600),var(--shadow-lg)}
+.cb-door:focus-visible .cb-arch{outline:2px solid var(--color-accent);outline-offset:6px}
+.cb-door-name{font-family:var(--font-heading);font-size:clamp(22px,2.6vw,38px);line-height:1;color:var(--color-accent-900)}
+.cb-door-sub{margin-top:-6px;font-size:14px;color:var(--color-neutral-700)}
+
+.cb-run{position:relative}
+.cb-stage{--cb-info:clamp(290px,29vw,420px);position:sticky;top:0;height:100vh;padding:10px}
+.cb-stage[data-theme="algarrobos"]{--cb-bg:#312e09;--cb-acc:#d6d0a0;--cb-glow:#79762f}
+.cb-stage[data-theme="aromitos"]{--cb-bg:#3a2314;--cb-acc:#efc28f;--cb-glow:#a8592b}
+.cb-stage[data-theme="tala"]{--cb-bg:#222c1c;--cb-acc:#c5d5a4;--cb-glow:#5b6b3f}
+.cb-frame{position:relative;height:100%;border-radius:clamp(28px,4vw,56px);overflow:hidden;background:var(--cb-bg);color:var(--color-neutral-100);transition:background-color 1s ease}
+.cb-glow{position:absolute;left:-18vw;top:-34vw;width:72vw;aspect-ratio:1;border-radius:50%;background:var(--cb-glow);filter:blur(140px);opacity:.5;transition:background-color 1s ease;pointer-events:none}
+.cb-ghost{position:absolute;left:3vw;bottom:-.2em;font-family:var(--font-heading);font-size:clamp(140px,23vw,400px);line-height:1;white-space:nowrap;color:transparent;-webkit-text-stroke:1.5px color-mix(in srgb,var(--cb-acc) 20%,transparent);pointer-events:none;user-select:none;will-change:transform}
+.cb-info{position:absolute;z-index:2;left:clamp(24px,4vw,64px);top:0;bottom:0;width:var(--cb-info);display:flex;flex-direction:column;justify-content:space-between;gap:28px;padding:92px 0 clamp(28px,5vh,52px)}
+.cb-tabs{align-self:flex-start;display:inline-flex;gap:2px;padding:4px;border-radius:999px;background:rgba(249,244,237,.07);border:1px solid rgba(249,244,237,.14)}
+.cb-tab{all:unset;cursor:pointer;padding:8px 14px;border-radius:999px;font-size:14px;font-weight:600;color:rgba(249,244,237,.72);transition:background-color .35s ease,color .35s ease}
+.cb-tab:hover{color:var(--color-neutral-100)}
+.cb-tab[aria-pressed="true"]{background:var(--cb-acc);color:var(--cb-bg)}
+.cb-tab:focus-visible{outline:2px solid var(--cb-acc);outline-offset:2px}
+.cb-kicker{margin:0 0 14px;font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--cb-acc)}
+.cb-name{margin:0;font-size:clamp(50px,5.4vw,86px);line-height:.94;color:var(--color-neutral-100)}
+.cb-desc{margin:20px 0 0;font-size:16px;line-height:1.65;color:rgba(249,244,237,.78);max-width:36ch}
+.cb-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.cb-chips span{padding:6px 13px;border-radius:999px;font-size:13px;color:var(--cb-acc);border:1px solid color-mix(in srgb,var(--cb-acc) 42%,transparent)}
+.cb-cta{display:inline-flex;align-items:center;gap:8px;margin-top:26px;font-weight:600;font-size:15px;color:var(--cb-acc)!important;border-bottom:1.5px solid color-mix(in srgb,var(--cb-acc) 50%,transparent);padding-bottom:3px}
+.cb-cta:hover{border-color:var(--cb-acc)}
+.cb-meter{display:grid;gap:12px}
+.cb-count{display:flex;align-items:baseline;gap:10px;font-size:14px;color:rgba(249,244,237,.55)}
+.cb-count b{font-family:var(--font-heading);font-weight:400;font-size:36px;line-height:1;color:var(--color-neutral-100);font-variant-numeric:tabular-nums}
+.cb-room{margin-left:auto;font-family:var(--font-heading);font-size:20px;color:var(--cb-acc)}
+.cb-bar{height:2px;border-radius:2px;background:rgba(249,244,237,.14);overflow:hidden}
+.cb-bar span{display:block;height:100%;background:var(--cb-acc);transform-origin:left;transform:scaleX(.04)}
+.cb-vp{position:absolute;inset:0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent calc(var(--cb-info) + clamp(24px,4vw,64px) + 70px),#000 calc(var(--cb-info) + clamp(24px,4vw,64px) + 300px));mask-image:linear-gradient(90deg,transparent calc(var(--cb-info) + clamp(24px,4vw,64px) + 70px),#000 calc(var(--cb-info) + clamp(24px,4vw,64px) + 300px))}
+.cb-track{display:flex;align-items:center;gap:clamp(28px,4vw,64px);width:max-content;height:100%;padding:70px 9vw 30px calc(var(--cb-info) + clamp(24px,4vw,64px) + 16vw);will-change:transform}
+.cb-fig{--h:min(60vh,600px);--r:.8;flex:none;width:calc(var(--h) * var(--r));margin:0;transition:opacity .6s ease,filter .6s ease}
+.cb-fig:nth-child(even){transform:translateY(6vh)}
+.cb-fig:nth-child(odd){transform:translateY(-3vh)}
+.cb-fig.s-sq{--r:1;--h:min(54vh,560px)}
+.cb-fig.s-tall{--h:min(68vh,700px)}
+.cb-fig.s-low{--h:min(46vh,470px)}
+.cb-fig[data-out="1"] figcaption{opacity:0}
+.cb-fig[data-on="0"]{opacity:.62;filter:saturate(.75)}
+.cb-ph{position:relative;display:block;height:var(--h);border-radius:32px;overflow:hidden;background:rgba(0,0,0,.22);box-shadow:0 30px 60px rgba(0,0,0,.25)}
+.cb-fig.s-arch .cb-ph{border-radius:999px 999px 32px 32px}
+.cb-ph img{width:100%;height:100%;object-fit:cover;transform:scale(1.14)}
+.cb-fig figcaption{transition:opacity .4s ease;display:flex;align-items:baseline;gap:12px;margin-top:16px;font-size:13px;letter-spacing:.06em;color:rgba(249,244,237,.5)}
+.cb-fig figcaption b{font-family:var(--font-heading);font-weight:400;font-size:21px;letter-spacing:0;color:var(--color-neutral-100)}
+@media (max-width:899px),(prefers-reduced-motion:reduce){
+  .cb-stage{position:relative;height:auto;padding:8px}
+  .cb-frame{display:flex;flex-direction:column}
+  .cb-info{order:-1}
+  .cb-info{position:relative;left:auto;width:auto;padding:clamp(36px,8vw,56px) clamp(22px,5vw,40px) 4px}
+  .cb-vp{position:relative;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-mask-image:none;mask-image:none;scrollbar-width:none}
+  .cb-vp::-webkit-scrollbar{display:none}
+  .cb-track{height:auto;padding:20px clamp(22px,5vw,40px) 40px;transform:none!important}
+  .cb-fig,.cb-fig.s-sq,.cb-fig.s-tall,.cb-fig.s-low{--h:min(56vh,420px);width:min(calc(var(--h) * var(--r)),78vw);transform:none!important;scroll-snap-align:center}
+  .cb-ph img{transform:none!important}
+  .cb-ghost{display:none}
+  .cb-meter{order:5}
+}
+@media (max-width:640px){.cb-door-sub{display:none}.cb-enter{display:none}.cb-tab{padding:7px 11px;font-size:13px}}
+
+/* ── Momentos: dos cintas que se cruzan con el scroll ── */
+.mo{position:relative;overflow:hidden;padding:clamp(70px,9vw,130px) 0 clamp(90px,11vw,150px)}
+.mo-head{max-width:1240px;margin:0 auto clamp(40px,5vw,64px);padding:0 clamp(20px,5vw,64px);display:flex;flex-wrap:wrap;gap:20px 64px;align-items:end;justify-content:space-between}
+.mo-head h2{margin:0;font-size:clamp(38px,4.8vw,66px);line-height:1;color:var(--color-accent-900)}
+.mo-row{display:flex;gap:clamp(14px,1.8vw,26px);width:max-content;margin-left:-10vw;will-change:transform}
+.mo-row+.mo-row{margin-top:clamp(14px,1.8vw,26px);margin-left:-38vw}
+.mo-card{--s:clamp(190px,21vw,310px);position:relative;flex:none;width:var(--s);height:var(--s);margin:0;border-radius:28px;overflow:hidden}
+.mo-card.w{width:calc(var(--s) * 1.45)}
+.mo-card:nth-child(4n+2){border-radius:999px 999px 28px 28px}
+.mo-card img{width:100%;height:100%;object-fit:cover}
+.mo-card figcaption{position:absolute;left:14px;bottom:14px;margin:0;padding:7px 14px;border-radius:999px;font-size:14px;font-weight:600;color:var(--color-accent-900);background:color-mix(in srgb,var(--color-bg) 80%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+
+/* ── Ubicación: postales de la zona ── */
+.ub-tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(14px,2.2vw,32px);margin-top:clamp(56px,7vw,96px)}
+.ub-tile{margin:0}
+.ub-tile:nth-child(even){padding-top:clamp(0px,4vw,56px)}
+.ub-ph{display:block;aspect-ratio:4/5;border-radius:28px;overflow:hidden}
+.ub-tile:nth-child(odd) .ub-ph{border-radius:999px 999px 28px 28px}
+.ub-ph img{width:100%;height:100%;object-fit:cover}
+.ub-tile figcaption{margin-top:14px;font-size:15px;line-height:1.5;color:var(--color-neutral-700)}
+.ub-tile figcaption b{display:block;font-family:var(--font-heading);font-weight:400;font-size:21px;color:var(--color-accent-900)}
+@media (max-width:760px){.ub-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 </helmet>
 
@@ -384,8 +489,8 @@ body{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/20
 
 <nav data-nav="1" style="position:fixed;top:14px;left:clamp(12px,3vw,40px);right:clamp(12px,3vw,40px);max-width:1240px;margin:0 auto;z-index:50;display:flex;align-items:center;gap:32px;padding:10px 10px 10px 24px;border-radius:999px;color:var(--color-neutral-100);background:rgba(49,46,9,.28);backdrop-filter:blur(20px) saturate(1.4);-webkit-backdrop-filter:blur(20px) saturate(1.4);border:1px solid rgba(249,244,237,.22);box-shadow:0 8px 32px rgba(33,31,6,.18);transition:background .5s ease,color .5s ease,border-color .5s ease,box-shadow .5s ease">
   <a href="#inicio" aria-label="Aires Refugio Serrano" style="color:inherit;display:block;width:112px;aspect-ratio:1802/708;background:currentColor;-webkit-mask:url(&quot;assets/logo-aires.png&quot;) center/contain no-repeat;mask:url(&quot;assets/logo-aires.png&quot;) center/contain no-repeat;flex:none"></a>
-  <div style="flex:1;display:flex;flex-wrap:wrap;justify-content:flex-end;gap:4px 28px;height:22px;overflow:hidden;font-size:15px;font-weight:500">
-    <a href="#cabana" style="color:inherit">La cabaña</a>
+  <div style="flex:1;display:flex;flex-wrap:wrap;white-space:nowrap;justify-content:flex-end;gap:4px 28px;height:22px;overflow:hidden;font-size:15px;font-weight:500">
+    <a href="#cabanas" style="color:inherit">Las cabañas</a>
     <a href="#habitaciones" style="color:inherit">Habitaciones</a>
     <a href="#afuera" style="color:inherit">Afuera</a>
     <a href="#ubicacion" style="color:inherit">Ubicación</a>
@@ -404,7 +509,7 @@ body{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/20
     <p data-reveal="1" data-hero-item="1" data-delay="320" style="margin:28px 0 0;max-width:46ch;font-size:clamp(16px,1.4vw,19px);line-height:1.6;color:var(--color-neutral-100);text-shadow:0 1px 16px rgba(33,31,6,.5)">Cabaña Algarrobos: piedra, ladrillo y madera entre algarrobos, a minutos del río Anisacate. Un refugio para desconectar en serio.</p>
     <div data-reveal="1" data-hero-item="1" data-delay="480" style="display:flex;flex-wrap:wrap;gap:12px;margin-top:32px">
       <a href="#reservar" class="btn btn-primary" style="padding:14px 26px;font-size:16px">Consultar disponibilidad</a>
-      <a href="#cabana" style="display:inline-flex;align-items:center;padding:13px 24px;border-radius:999px;border:1.5px solid rgba(249,244,237,.7);color:var(--color-neutral-100);font-weight:600;font-size:16px;backdrop-filter:blur(8px);background:rgba(249,244,237,.08)" style-hover="background:rgba(249,244,237,.2)">Conocer la cabaña</a>
+      <a href="#cabanas" style="display:inline-flex;align-items:center;padding:13px 24px;border-radius:999px;border:1.5px solid rgba(249,244,237,.7);color:var(--color-neutral-100);font-weight:600;font-size:16px;backdrop-filter:blur(8px);background:rgba(249,244,237,.08)" style-hover="background:rgba(249,244,237,.2)">Conocer las cabañas</a>
     </div>
   </div>
 </section>
@@ -427,7 +532,109 @@ body{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/20
 </section>
 
 
-<section id="cabana" style="position:relative;isolation:isolate;padding:0 clamp(20px,5vw,64px) clamp(100px,12vw,170px);max-width:1240px;margin:0 auto;display:flex;flex-wrap:wrap-reverse;gap:clamp(48px,7vw,110px);align-items:center">
+<section id="cabanas" class="cb">
+  <div class="cb-head">
+    <div>
+      <p data-reveal="1" class="cb-eyebrow">Tres cabañas, un mismo aire</p>
+      <h2 data-reveal="1" data-delay="100">Elegí tu refugio</h2>
+    </div>
+    <p data-reveal="1" data-delay="200" class="cb-lead">Cada cabaña lleva el nombre de un árbol del monte y tiene su propia forma de recibirte. Tocá una puerta y recorrela por dentro.</p>
+  </div>
+
+  <div class="cb-doors">
+    <button type="button" class="cb-door" data-cab-pick="algarrobos" aria-pressed="false">
+      <span class="cb-arch" data-reveal="img"><img src="assets/cabanas/puerta-algarrobos.jpg" alt="Cabaña Algarrobos, de piedra y dos plantas" loading="lazy" decoding="async"><span class="cb-enter">Entrar →</span></span>
+      <span class="cb-door-name">Algarrobos</span>
+      <span class="cb-door-sub">Piedra, dos plantas y deck</span>
+    </button>
+    <button type="button" class="cb-door" data-cab-pick="aromitos" aria-pressed="true">
+      <span class="cb-arch" data-reveal="img" data-delay="120"><img src="assets/cabanas/puerta-aromitos.jpg" alt="Cabaña Aromitos, de ladrillo visto entre flores" loading="lazy" decoding="async"><span class="cb-enter">Entrar →</span></span>
+      <span class="cb-door-name">Aromitos</span>
+      <span class="cb-door-sub">Ladrillo visto y parrilla propia</span>
+    </button>
+    <button type="button" class="cb-door" data-cab-pick="tala" aria-pressed="false">
+      <span class="cb-arch" data-reveal="img" data-delay="240"><img src="assets/cabanas/puerta-tala.jpg" alt="Cabaña El Tala, con frente de piedra blanca y galería" loading="lazy" decoding="async"><span class="cb-enter">Entrar →</span></span>
+      <span class="cb-door-name">El Tala</span>
+      <span class="cb-door-sub">Piedra blanca y galería</span>
+    </button>
+  </div>
+
+  <div class="cb-run" data-cab-run="1">
+    <div class="cb-stage" data-cab-stage="1" data-theme="aromitos">
+      <div class="cb-frame">
+        <div class="cb-glow"></div>
+        <div class="cb-ghost" data-cab-ghost="algarrobos" data-off="1" aria-hidden="true">Algarrobos</div>
+        <div class="cb-ghost" data-cab-ghost="aromitos" data-off="0" aria-hidden="true">Aromitos</div>
+        <div class="cb-ghost" data-cab-ghost="tala" data-off="1" aria-hidden="true">El Tala</div>
+
+        <div class="cb-vp" data-cab-vp="1">
+          <div class="cb-track" data-cab-track="algarrobos" data-off="1">
+            <figure class="cb-fig s-sq" data-room="La fachada"><span class="cb-ph"><img data-zoom="1" loading="lazy" decoding="async" src="assets/cabanas/algarrobos-fachada.jpg" alt="Algarrobos: torre de piedra, deck y flores"></span><figcaption>01<b>La fachada</b></figcaption></figure>
+            <figure class="cb-fig s-arch" data-room="El comedor"><span class="cb-ph"><img data-zoom="1" loading="lazy" decoding="async" src="assets/5796133a.jpg" alt="Algarrobos: comedor con pared de ladrillo y mesa para seis"></span><figcaption>02<b>El comedor</b></figcaption></figure>
+            <figure class="cb-fig s-low" data-room="Luz de mañana"><span class="cb-ph"><img data-zoom="1" loading="lazy" decoding="async" src="assets/86c65c9f.jpg" alt="Algarrobos: mesa junto a la ventana con luz de mañana"></span><figcaption>03<b>Luz de mañana</b></figcaption></figure>
+            <figure class="cb-fig s-tall" data-room="La cocina"><span class="cb-ph"><img data-zoom="1" loading="lazy" decoding="async" src="assets/ba1a1c86.jpg" alt="Algarrobos: cocina equipada"></span><figcaption>04<b>La cocina</b></figcaption></figure>
+            <figure class="cb-fig s-arch" data-room="Dormitorio principal"><span class="cb-ph"><img data-zoom="1" loading="lazy" decoding="async" src="assets/3f33bd73.jpg" alt="Algarrobos: dormitorio principal con cama doble"></span><figcaption>05<b>Dormitorio principal</b></figcaption></figure>
+            <figure class="cb-fig s-tall" data-room="El altillo"><span class="cb-ph"><img data-zoom="1" loading="lazy" decoding="async" src="assets/ea5b645f.jpg" alt="Algarrobos: altillo bajo el techo a dos aguas"></span><figcaption>06<b>El altillo</b></figcaption></figure>
+            <figure class="cb-fig s-low" data-room="Cuarto de luz"><span class="cb-ph"><img data-zoom="1" loading="lazy" decoding="async" src="assets/09a6e2c0.jpg" alt="Algarrobos: cuarto con cama individual"></span><figcaption>07<b>Cuarto de luz</b></figcaption></figure>
+            <figure class="cb-fig s-tall" data-room="El deck"><span class="cb-ph"><img data-zoom="1" loading="lazy" decoding="async" src="assets/5f12c03a.jpg" alt="Algarrobos: deck de madera con vista a los árboles"></span><figcaption>08<b>El deck</b></figcaption></figure>
+          </div>
+          <div class="cb-track" data-cab-track="aromitos" data-off="0">
+            <figure class="cb-fig s-sq" data-room="La fachada"><span class="cb-ph"><img data-zoom="1" loading="lazy" decoding="async" src="assets/cabanas/aromitos-fachada.jpg" alt="Aromitos: cabaña de ladrillo con galería, entre flores"></span><figcaption>01<b>La fachada</b></figcaption></figure>
+            <figure class="cb-fig s-arch" data-room="El comedor"><span class="cb-ph"><img data-zoom="1" loading="lazy" decoding="async" src="assets/cabanas/aromitos-19.jpg" alt="Aromitos: mesa de madera contra la pared de ladrillo"></span><figcaption>02<b>El comedor</b></figcaption></figure>
+            <figure class="cb-fig s-tall" data-room="El dormitorio"><span class="cb-ph"><img data-zoom="1" loading="lazy" decoding="async" src="assets/cabanas/aromitos-21.jpg" alt="Aromitos: dormitorio con cama doble y luz cálida"></span><figcaption>03<b>El dormitorio</b></figcaption></figure>
+            <figure class="cb-fig s-low" data-room="El cuarto chico"><span class="cb-ph"><img data-zoom="1" loading="lazy" decoding="async" src="assets/cabanas/aromitos-20.jpg" alt="Aromitos: cuarto con cama individual y ventilador de techo"></span><figcaption>04<b>El cuarto chico</b></figcaption></figure>
+            <figure class="cb-fig s-tall" data-room="La cocina"><span class="cb-ph"><img data-zoom="1" loading="lazy" decoding="async" src="assets/cabanas/aromitos-24.jpg" alt="Aromitos: cocina con mesada de madera"></span><figcaption>05<b>La cocina</b></figcaption></figure>
+            <figure class="cb-fig s-arch" data-room="El baño"><span class="cb-ph"><img data-zoom="1" loading="lazy" decoding="async" src="assets/cabanas/aromitos-22.jpg" alt="Aromitos: baño con espejo redondo"></span><figcaption>06<b>El baño</b></figcaption></figure>
+            <figure class="cb-fig s-tall" data-room="La parrilla"><span class="cb-ph"><img data-zoom="1" loading="lazy" decoding="async" src="assets/cabanas/aromitos-25.jpg" alt="Aromitos: parrilla propia con cartel tallado en madera"></span><figcaption>07<b>La parrilla</b></figcaption></figure>
+          </div>
+          <div class="cb-track" data-cab-track="tala" data-off="1">
+            <figure class="cb-fig s-sq" data-room="La fachada"><span class="cb-ph"><img data-zoom="1" loading="lazy" decoding="async" src="assets/cabanas/tala-fachada.jpg" alt="El Tala: frente de piedra blanca y galería con columnas"></span><figcaption>01<b>La fachada</b></figcaption></figure>
+            <figure class="cb-fig s-arch" data-room="El comedor"><span class="cb-ph"><img data-zoom="1" loading="lazy" decoding="async" src="assets/cabanas/tala-28.jpg" alt="El Tala: mesa para cuatro con frutero"></span><figcaption>02<b>El comedor</b></figcaption></figure>
+            <figure class="cb-fig s-tall" data-room="El dormitorio"><span class="cb-ph"><img data-zoom="1" loading="lazy" decoding="async" src="assets/cabanas/tala-29.jpg" alt="El Tala: dormitorio con cama doble y aire acondicionado"></span><figcaption>03<b>El dormitorio</b></figcaption></figure>
+            <figure class="cb-fig s-low" data-room="Puertas adentro"><span class="cb-ph"><img data-zoom="1" loading="lazy" decoding="async" src="assets/cabanas/tala-32.jpg" alt="El Tala: comedor con pared de piedra y dormitorios al fondo"></span><figcaption>04<b>Puertas adentro</b></figcaption></figure>
+            <figure class="cb-fig s-tall" data-room="La cocina"><span class="cb-ph"><img data-zoom="1" loading="lazy" decoding="async" src="assets/cabanas/tala-33.jpg" alt="El Tala: cocina luminosa con ventana"></span><figcaption>05<b>La cocina</b></figcaption></figure>
+            <figure class="cb-fig s-arch" data-room="El baño"><span class="cb-ph"><img data-zoom="1" loading="lazy" decoding="async" src="assets/cabanas/tala-31.jpg" alt="El Tala: baño con ducha de vidrio"></span><figcaption>06<b>El baño</b></figcaption></figure>
+          </div>
+        </div>
+
+        <div class="cb-info">
+          <div class="cb-tabs" role="group" aria-label="Elegir cabaña">
+            <button type="button" class="cb-tab" data-cab-pick="algarrobos" aria-pressed="false">Algarrobos</button>
+            <button type="button" class="cb-tab" data-cab-pick="aromitos" aria-pressed="true">Aromitos</button>
+            <button type="button" class="cb-tab" data-cab-pick="tala" aria-pressed="false">El Tala</button>
+          </div>
+          <div data-cab-info="algarrobos" data-off="1">
+            <p class="cb-kicker">Piedra y dos plantas</p>
+            <h3 class="cb-name">Algarrobos</h3>
+            <p class="cb-desc">La más grande: torre de piedra, dos dormitorios, altillo bajo el techo a dos aguas y un deck que mira a las sierras.</p>
+            <div class="cb-chips"><span>Hasta 5 huéspedes</span><span>Altillo</span><span>Deck con vista</span></div>
+            <a class="cb-cta" href="https://wa.me/5493512681616?text=Hola!%20Quiero%20consultar%20por%20la%20caba%C3%B1a%20Algarrobos" target="_blank" rel="noopener">Consultar por Algarrobos →</a>
+          </div>
+          <div data-cab-info="aromitos" data-off="0">
+            <p class="cb-kicker">Ladrillo visto y luz de siesta</p>
+            <h3 class="cb-name">Aromitos</h3>
+            <p class="cb-desc">Vigas de madera, ladrillo a la vista y una luz dorada que entra de costado. Dormitorio con cama doble, un cuarto chico, cocina completa y parrilla propia.</p>
+            <div class="cb-chips"><span>Parrilla propia</span><span>Cocina completa</span><span>Dos ambientes para dormir</span></div>
+            <a class="cb-cta" href="https://wa.me/5493512681616?text=Hola!%20Quiero%20consultar%20por%20la%20caba%C3%B1a%20Aromitos" target="_blank" rel="noopener">Consultar por Aromitos →</a>
+          </div>
+          <div data-cab-info="tala" data-off="1">
+            <p class="cb-kicker">Piedra blanca y galería</p>
+            <h3 class="cb-name">El Tala</h3>
+            <p class="cb-desc">Frente de piedra blanca, galería con columnas y mesa para cuatro. Dormitorio con aire acondicionado, baño con ducha de vidrio y una cocina luminosa.</p>
+            <div class="cb-chips"><span>Galería</span><span>Mesa para 4</span><span>Aire acondicionado</span></div>
+            <a class="cb-cta" href="https://wa.me/5493512681616?text=Hola!%20Quiero%20consultar%20por%20la%20caba%C3%B1a%20El%20Tala" target="_blank" rel="noopener">Consultar por El Tala →</a>
+          </div>
+          <div class="cb-meter" aria-live="polite">
+            <div class="cb-count"><b data-cab-n="1">01</b><span>/ <span data-cab-total="1">07</span></span><span class="cb-room" data-cab-room="1">La fachada</span></div>
+            <div class="cb-bar"><span data-cab-bar="1"></span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="cabana" style="position:relative;isolation:isolate;padding:clamp(90px,11vw,150px) clamp(20px,5vw,64px) clamp(100px,12vw,170px);max-width:1240px;margin:0 auto;display:flex;flex-wrap:wrap-reverse;gap:clamp(48px,7vw,110px);align-items:center">
   <div style="flex:1.3 1 460px;min-width:0;position:relative;padding-bottom:18%">
     <div data-reveal="img" style="width:74%;aspect-ratio:4/5;border-radius:calc(2 * var(--radius-lg));overflow:hidden;position:relative;box-shadow:var(--shadow-lg)">
       <img data-parallax="0.1" data-zoom="1" src="assets/5796133a.jpg" alt="Comedor con pared de ladrillo y mesa de madera" style="position:absolute;left:0;top:-10%;width:100%;height:120%;object-fit:cover">
@@ -439,6 +646,7 @@ body{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/20
     </div>
   </div>
   <div style="flex:1 1 340px;min-width:0">
+    <p data-reveal="1" class="cb-eyebrow">Algarrobos, en detalle</p>
     <h2 data-reveal="1" data-delay="100" style="margin:0;font-size:clamp(36px,4.4vw,60px);line-height:1.04;color:var(--color-accent-900)">Calidez de casa de campo</h2>
     <p data-reveal="1" data-delay="200" style="margin:24px 0 0;font-size:17px;line-height:1.7;color:var(--color-neutral-800);max-width:44ch">Un comedor amplio con luz de mañana, mesa para seis y una cocina equipada para quedarse a cocinar sin apuro. Cada rincón tiene algo de madera y algo de sol.</p>
     <div data-reveal="1" data-delay="300" style="display:grid;gap:14px;margin-top:32px;font-size:16px;color:var(--color-neutral-900)">
@@ -502,17 +710,32 @@ body{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/20
       <div style="display:flex;gap:16px;align-items:flex-start"><span style="width:48px;height:48px;border-radius:50%;background:var(--color-accent-100);color:var(--color-accent-700);display:grid;place-items:center;flex:none"><svg width="22" height="22" sc-camel-view-box="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6c.6.5 1.2 1 2.5 1C7 7 7 5 9.5 5c2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"></path><path d="M2 12c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"></path><path d="M2 18c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"></path></svg></span><div><p style="margin:2px 0 0;font-size:17px;font-weight:600;color:var(--color-accent-900)">Pileta</p><p style="margin:4px 0 0;font-size:15px;line-height:1.55;color:var(--color-neutral-700)">Con reposeras al sol, entre el parque y la galería.</p></div></div>
       <div style="display:flex;gap:16px;align-items:flex-start"><span style="width:48px;height:48px;border-radius:50%;background:var(--color-accent-100);color:var(--color-accent-700);display:grid;place-items:center;flex:none"><svg width="22" height="22" sc-camel-view-box="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.07-2.14-.22-4.05 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.15.43-2.29 1-3a2.5 2.5 0 0 0 2.5 2.5z"></path></svg></span><div><p style="margin:2px 0 0;font-size:17px;font-weight:600;color:var(--color-accent-900)">Parrilla y galería</p><p style="margin:4px 0 0;font-size:15px;line-height:1.55;color:var(--color-neutral-700)">Para el asado del domingo, con mesa a la sombra.</p></div></div>
       <div style="display:flex;gap:16px;align-items:flex-start"><span style="width:48px;height:48px;border-radius:50%;background:var(--color-accent-100);color:var(--color-accent-700);display:grid;place-items:center;flex:none"><svg width="22" height="22" sc-camel-view-box="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path></svg></span><div><p style="margin:2px 0 0;font-size:17px;font-weight:600;color:var(--color-accent-900)">Deck con vista</p><p style="margin:4px 0 0;font-size:15px;line-height:1.55;color:var(--color-neutral-700)">El mejor lugar para el mate de la tarde.</p></div></div>
-      <div style="display:flex;gap:16px;align-items:flex-start"><span style="width:48px;height:48px;border-radius:50%;background:var(--color-accent-100);color:var(--color-accent-700);display:grid;place-items:center;flex:none"><svg width="22" height="22" sc-camel-view-box="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h20M12 2v20M4.9 4.9l14.2 14.2M19.1 4.9 4.9 19.1"></path></svg></span><div><p style="margin:2px 0 0;font-size:17px;font-weight:600;color:var(--color-accent-900)">Aire acondicionado</p><p style="margin:4px 0 0;font-size:15px;line-height:1.55;color:var(--color-neutral-700)">En el dormitorio principal.</p></div></div>
+      <div style="display:flex;gap:16px;align-items:flex-start"><span style="width:48px;height:48px;border-radius:50%;background:var(--color-accent-100);color:var(--color-accent-700);display:grid;place-items:center;flex:none"><svg width="22" height="22" sc-camel-view-box="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h20M12 2v20M4.9 4.9l14.2 14.2M19.1 4.9 4.9 19.1"></path></svg></span><div><p style="margin:2px 0 0;font-size:17px;font-weight:600;color:var(--color-accent-900)">Climatizadas</p><p style="margin:4px 0 0;font-size:15px;line-height:1.55;color:var(--color-neutral-700)">Aire frío-calor y calefacción, para cualquier época.</p></div></div>
       <div style="display:flex;gap:16px;align-items:flex-start"><span style="width:48px;height:48px;border-radius:50%;background:var(--color-accent-100);color:var(--color-accent-700);display:grid;place-items:center;flex:none"><svg width="22" height="22" sc-camel-view-box="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h.01"></path><path d="M2 8.82a15 15 0 0 1 20 0"></path><path d="M5 12.86a10 10 0 0 1 14 0"></path><path d="M8.5 16.43a5 5 0 0 1 7 0"></path></svg></span><div><p style="margin:2px 0 0;font-size:17px;font-weight:600;color:var(--color-accent-900)">Wi-Fi</p><p style="margin:4px 0 0;font-size:15px;line-height:1.55;color:var(--color-neutral-700)">Por si hace falta. Ojalá no.</p></div></div>
       <div style="display:flex;gap:16px;align-items:flex-start"><span style="width:48px;height:48px;border-radius:50%;background:var(--color-accent-100);color:var(--color-accent-700);display:grid;place-items:center;flex:none"><svg width="22" height="22" sc-camel-view-box="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4v16"></path><path d="M2 8h18a2 2 0 0 1 2 2v10"></path><path d="M2 17h20"></path><path d="M6 8v9"></path></svg></span><div><p style="margin:2px 0 0;font-size:17px;font-weight:600;color:var(--color-accent-900)">Ropa blanca</p><p style="margin:4px 0 0;font-size:15px;line-height:1.55;color:var(--color-neutral-700)">Sábanas y toallas incluidas.</p></div></div>
       <div style="display:flex;gap:16px;align-items:flex-start"><span style="width:48px;height:48px;border-radius:50%;background:var(--color-accent-100);color:var(--color-accent-700);display:grid;place-items:center;flex:none"><svg width="22" height="22" sc-camel-view-box="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round"><path d="m4 4 2.5 2.5"></path><path d="M13.5 6.5a4.95 4.95 0 0 0-7 7"></path><path d="M15 5 5 15"></path><path d="M14 17v.01M10 16v.01M13 13v.01M16 10v.01M11 20v.01M17 14v.01M20 11v.01"></path></svg></span><div><p style="margin:2px 0 0;font-size:17px;font-weight:600;color:var(--color-accent-900)">Baño completo</p><p style="margin:4px 0 0;font-size:15px;line-height:1.55;color:var(--color-neutral-700)">Con ducha y agua caliente.</p></div></div>
       <div style="display:flex;gap:16px;align-items:flex-start"><span style="width:48px;height:48px;border-radius:50%;background:var(--color-accent-100);color:var(--color-accent-700);display:grid;place-items:center;flex:none"><svg width="22" height="22" sc-camel-view-box="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"></path><circle cx="7" cy="17" r="2"></circle><path d="M9 17h6"></path><circle cx="17" cy="17" r="2"></circle></svg></span><div><p style="margin:2px 0 0;font-size:17px;font-weight:600;color:var(--color-accent-900)">Cochera</p><p style="margin:4px 0 0;font-size:15px;line-height:1.55;color:var(--color-neutral-700)">Dentro del predio.</p></div></div>
+    <div style="display:flex;gap:16px;align-items:flex-start"><span style="width:48px;height:48px;border-radius:50%;background:var(--color-accent-100);color:var(--color-accent-700);display:grid;place-items:center;flex:none"><svg width="22" height="22" sc-camel-view-box="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="4" r="2"></circle><circle cx="18" cy="8" r="2"></circle><circle cx="20" cy="16" r="2"></circle><path d="M9 10a5 5 0 0 1 5 5v3.5a3.5 3.5 0 0 1-6.84 1.045Q6.52 17.48 4.46 16.84A3.5 3.5 0 0 1 5.5 10Z"></path></svg></span><div><p style="margin:2px 0 0;font-size:17px;font-weight:600;color:var(--color-accent-900)">Pet friendly</p><p style="margin:4px 0 0;font-size:15px;line-height:1.55;color:var(--color-neutral-700)">Tu perro también está invitado.</p></div></div>
     </div>
   </div>
   <div style="flex:0 1 360px;min-width:0;margin:0 auto">
     <div data-reveal="img" style="aspect-ratio:3/4;border-radius:999px 999px calc(2 * var(--radius-lg)) calc(2 * var(--radius-lg));overflow:hidden;position:relative">
       <img data-parallax="0.08" data-zoom="1" src="assets/3deb3ab1.jpg" alt="Baño con espejo redondo" style="position:absolute;left:0;top:-10%;width:100%;height:120%;object-fit:cover">
     </div>
+  </div>
+</section>
+
+<section class="mo" aria-labelledby="mo-title">
+  <div class="mo-head">
+    <div>
+      <p data-reveal="1" class="cb-eyebrow">Esto es Aires</p>
+      <h2 id="mo-title" data-reveal="1" data-delay="100">Un finde en Aires</h2>
+    </div>
+    <p data-reveal="1" data-delay="200" class="cb-lead">Desayuno sin reloj, la pile al sol, la salamandra prendida cuando refresca y el río a una caminata. Y sí: tu perro también está invitado.</p>
+  </div>
+  <div>
+    <div class="mo-row" data-marquee="0.28"><figure class="mo-card"><img src="assets/momentos/desayuno.jpg" alt="El desayuno" loading="lazy" decoding="async"><figcaption>El desayuno</figcaption></figure><figure class="mo-card w"><img src="assets/momentos/pileta.jpg" alt="La pile" loading="lazy" decoding="async"><figcaption>La pile</figcaption></figure><figure class="mo-card"><img src="assets/momentos/salamandra.jpg" alt="Salamandra encendida" loading="lazy" decoding="async"><figcaption>Salamandra encendida</figcaption></figure><figure class="mo-card"><img src="assets/momentos/perro.jpg" alt="Pet friendly" loading="lazy" decoding="async"><figcaption>Pet friendly</figcaption></figure><figure class="mo-card w"><img src="assets/momentos/reposera.jpg" alt="Siesta al sol" loading="lazy" decoding="async"><figcaption>Siesta al sol</figcaption></figure><figure class="mo-card"><img src="assets/momentos/rio.jpg" alt="El río, a pasos" loading="lazy" decoding="async"><figcaption>El río, a pasos</figcaption></figure><figure class="mo-card"><img src="assets/momentos/habitacion.jpg" alt="Desayuno en la cama" loading="lazy" decoding="async"><figcaption>Desayuno en la cama</figcaption></figure></div>
+    <div class="mo-row" data-marquee="-0.28"><figure class="mo-card"><img src="assets/momentos/perro.jpg" alt="Pet friendly" loading="lazy" decoding="async"><figcaption>Pet friendly</figcaption></figure><figure class="mo-card w"><img src="assets/momentos/rio.jpg" alt="El río, a pasos" loading="lazy" decoding="async"><figcaption>El río, a pasos</figcaption></figure><figure class="mo-card"><img src="assets/momentos/desayuno.jpg" alt="El desayuno" loading="lazy" decoding="async"><figcaption>El desayuno</figcaption></figure><figure class="mo-card"><img src="assets/momentos/habitacion.jpg" alt="Desayuno en la cama" loading="lazy" decoding="async"><figcaption>Desayuno en la cama/figcaption></figure><figure class="mo-card w"><img src="assets/momentos/pileta.jpg" alt="La pile" loading="lazy" decoding="async"><figcaption>La pile</figcaption></figure><figure class="mo-card"><img src="assets/momentos/salamandra.jpg" alt="Salamandra encendida" loading="lazy" decoding="async"><figcaption>Salamandra encendida</figcaption></figure><figure class="mo-card"><img src="assets/momentos/reposera.jpg" alt="Siesta al sol" loading="lazy" decoding="async"><figcaption>Siesta al sol</figcaption></figure></div>
   </div>
 </section>
 
@@ -529,6 +752,12 @@ body{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/20
         <iframe title="Mapa de Villa La Bolsa" src="https://www.google.com/maps?q=Villa+La+Bolsa,+C%C3%B3rdoba,+Argentina&amp;z=13&amp;output=embed" loading="lazy" style="width:100%;height:100%;border:0;display:block;filter:sepia(.35) saturate(.85) contrast(.95)"></iframe>
       </div>
     </div>
+  </div>
+  <div class="ub-tiles">
+    <figure class="ub-tile" data-reveal="1"><span class="ub-ph"><img data-zoom="1" src="assets/momentos/playa-rio.jpg" alt="Playa de arena sobre el río Anisacate" loading="lazy" decoding="async"></span><figcaption><b>Playas de arena</b>Sobre el Anisacate, a una caminata corta.</figcaption></figure>
+    <figure class="ub-tile" data-reveal="1" data-delay="100"><span class="ub-ph"><img data-zoom="1" src="assets/momentos/rio-piedras.jpg" alt="El río entre piedras y árboles" loading="lazy" decoding="async"></span><figcaption><b>El río</b>Agua clara entre piedras para pasar la tarde.</figcaption></figure>
+    <figure class="ub-tile" data-reveal="1" data-delay="200"><span class="ub-ph"><img data-zoom="1" src="assets/momentos/sierras.jpg" alt="Pueblo serrano entre bosques y montañas" loading="lazy" decoding="async"></span><figcaption><b>Las sierras</b>Pueblos y paseos para salir a recorrer.</figcaption></figure>
+    <figure class="ub-tile" data-reveal="1" data-delay="300"><span class="ub-ph"><img data-zoom="1" src="assets/momentos/alta-gracia.jpg" alt="Tajamar y torre del reloj de Alta Gracia" loading="lazy" decoding="async"></span><figcaption><b>Alta Gracia</b>El tajamar y el centro histórico, a unos 20 minutos.</figcaption></figure>
   </div>
 </section>
 
@@ -618,6 +847,102 @@ class Component extends DCLogic {
       els.forEach(el => this.io.observe(el));
     }
 
+    const cabSec = document.getElementById('cabanas');
+    const run = document.querySelector('[data-cab-run]');
+    if (cabSec && run) {
+      const stage = run.querySelector('[data-cab-stage]');
+      const vp = run.querySelector('[data-cab-vp]');
+      const nEl = run.querySelector('[data-cab-n]');
+      const totEl = run.querySelector('[data-cab-total]');
+      const roomEl = run.querySelector('[data-cab-room]');
+      const barEl = run.querySelector('[data-cab-bar]');
+      const ghosts = Array.from(run.querySelectorAll('[data-cab-ghost]'));
+      const info = run.querySelector('.cb-info');
+      const wide = matchMedia('(min-width: 900px)');
+      const pinned = () => wide.matches && !reduce;
+      let active = stage.dataset.theme, track = null, figs = [], dist = 0, cur = -1;
+      const measure = () => {
+        track = run.querySelector(`[data-cab-track="${active}"]`);
+        figs = Array.from(track.querySelectorAll('.cb-fig'));
+        totEl.textContent = String(figs.length).padStart(2, '0');
+        if (pinned()) {
+          dist = Math.max(0, track.scrollWidth - vp.clientWidth);
+          run.style.height = `${stage.offsetHeight + dist}px`;
+        } else {
+          dist = 0; run.style.height = ''; track.style.transform = '';
+          ghosts.forEach(g => { g.style.transform = ''; });
+          figs.forEach(f => { const im = f.querySelector('img'); if (im) im.style.transform = ''; });
+        }
+      };
+      const cabUpdate = () => {
+        if (!track) return;
+        const vw = innerWidth, pin = pinned();
+        let p = 0, anchor, fade = -Infinity;
+        if (pin) {
+          const r = run.getBoundingClientRect();
+          if (r.bottom < -200 || r.top > innerHeight + 200) return;
+          p = dist ? Math.min(1, Math.max(0, -r.top / dist)) : 0;
+          track.style.transform = `translate3d(${-p * dist}px,0,0)`;
+          ghosts.forEach(g => { g.style.transform = `translate3d(${-p * vw * 0.4}px,0,0)`; });
+          anchor = vw * 0.7;
+          fade = info.getBoundingClientRect().right + 30;
+        } else {
+          const max = vp.scrollWidth - vp.clientWidth;
+          p = max > 0 ? vp.scrollLeft / max : 0;
+          const vr = vp.getBoundingClientRect(); anchor = vr.left + vr.width / 2;
+        }
+        barEl.style.transform = `scaleX(${Math.max(0.04, p)})`;
+        let best = 0, bd = Infinity;
+        figs.forEach((f, i) => {
+          const fr = f.getBoundingClientRect(), c = fr.left + fr.width / 2, d = Math.abs(c - anchor);
+          if (d < bd) { bd = d; best = i; }
+          f.dataset.out = fr.left < fade ? '1' : '0';
+          if (pin && fr.right > -80 && fr.left < vw + 80) {
+            const im = f.querySelector('img');
+            if (im) im.style.transform = `translate3d(${((c - vw / 2) / vw) * -8}%,0,0) scale(1.14)`;
+          }
+        });
+        if (best !== cur) {
+          cur = best;
+          nEl.textContent = String(best + 1).padStart(2, '0');
+          roomEl.textContent = figs[best].dataset.room || '';
+          figs.forEach((f, i) => { f.dataset.on = i === best ? '1' : '0'; });
+        }
+      };
+      const select = (name, how) => {
+        if (name !== active && run.querySelector(`[data-cab-track="${name}"]`)) {
+          active = name;
+          stage.dataset.theme = name;
+          cabSec.querySelectorAll('[data-cab-pick]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.cabPick === name)));
+          run.querySelectorAll('[data-cab-info],[data-cab-track],[data-cab-ghost]').forEach(el => {
+            el.dataset.off = (el.dataset.cabInfo || el.dataset.cabTrack || el.dataset.cabGhost) === name ? '0' : '1';
+          });
+          cur = -1; vp.scrollLeft = 0;
+          measure();
+          if (!reduce && track.animate) {
+            track.animate([{ opacity: 0, filter: 'blur(14px)', translate: '80px 0' }, { opacity: 1, filter: 'blur(0px)', translate: '0 0' }], { duration: 900, easing: ease });
+            run.querySelector(`[data-cab-info="${name}"]`).animate([{ opacity: 0, filter: 'blur(10px)', translate: '0 18px' }, { opacity: 1, filter: 'blur(0px)', translate: '0 0' }], { duration: 700, easing: ease });
+          }
+        }
+        const top = run.getBoundingClientRect().top + scrollY;
+        if (how === 'door') window.scrollTo({ top: pinned() ? top : top - 72, behavior: reduce ? 'auto' : 'smooth' });
+        else if (pinned() && scrollY > top + 2) window.scrollTo({ top, behavior: 'instant' });
+        cabUpdate();
+      };
+      this.onCabClick = e => {
+        const b = e.target.closest && e.target.closest('[data-cab-pick]');
+        if (b) select(b.dataset.cabPick, b.classList.contains('cb-door') ? 'door' : 'tab');
+      };
+      this.onCabResize = () => { measure(); cur = -1; cabUpdate(); };
+      cabSec.addEventListener('click', this.onCabClick);
+      window.addEventListener('resize', this.onCabResize);
+      wide.addEventListener && wide.addEventListener('change', this.onCabResize);
+      this.cabWide = wide;
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => this.onCabResize());
+      measure();
+      this.cabUpdate = cabUpdate;
+    }
+
     const hero = document.querySelector('[data-hero]');
     const heroImg = document.querySelector('[data-hero-img]');
     const heroContent = document.querySelector('[data-hero-content]');
@@ -657,6 +982,7 @@ class Component extends DCLogic {
         const r = el.parentElement.getBoundingClientRect();
         el.style.transform = `translate3d(${(r.top - vh) * (+el.dataset.marquee)}px,0,0)`;
       });
+      if (this.cabUpdate) this.cabUpdate();
     };
     this.onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
     window.addEventListener('scroll', this.onScroll, { passive: true, capture: true });
@@ -670,9 +996,14 @@ class Component extends DCLogic {
     this.io && this.io.disconnect();
     window.removeEventListener('scroll', this.onScroll, { capture: true });
     window.removeEventListener('resize', this.onScroll);
+    if (this.onCabResize) {
+      window.removeEventListener('resize', this.onCabResize);
+      this.cabWide && this.cabWide.removeEventListener && this.cabWide.removeEventListener('change', this.onCabResize);
+      const cs = document.getElementById('cabanas'); cs && cs.removeEventListener('click', this.onCabClick);
+    }
   }
   state = { lb: null, shown: false };
-  zoomList() { return Array.from(document.querySelectorAll('img[data-zoom]')); }
+  zoomList() { return Array.from(document.querySelectorAll('img[data-zoom]')).filter(el => el.getClientRects().length); }
   openLb(i) {
     const list = this.zoomList(); if (!list.length) return;
     i = (i + list.length) % list.length;
