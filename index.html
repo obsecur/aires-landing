@@ -9,26 +9,26 @@
 <style>html{background:#312e09}x-dc{display:none}</style>
 <link rel="preload" as="image" href="assets/logo-aires.png" crossorigin>
 <script>window.__resources = {"https://unpkg.com/react@18.3.1/umd/react.production.min.js":"assets/react.production.min.js","https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js":"assets/react-dom.production.min.js"};</script>
-<title>Aires Refugio Serrano · Cabaña Algarrobos · Villa La Bolsa, Córdoba</title>
-<meta name="description" content="Cabaña de piedra y madera entre algarrobos en Villa La Bolsa, Córdoba. Pileta, parrilla y deck con vista a las sierras.">
+<title>Aires Refugio Serrano · Cabañas en Villa La Bolsa, Córdoba</title>
+<meta name="description" content="Cabañas de piedra, ladrillo y madera entre algarrobos en Villa La Bolsa, Córdoba. Pileta, parrilla y deck con vista a las sierras.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="canonical" href="https://aires-landing.vercel.app/">
+<link rel="canonical" href="https://www.airesrefugioserrano.com.ar/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Aires Refugio Serrano">
 <meta property="og:locale" content="es_AR">
-<meta property="og:url" content="https://aires-landing.vercel.app/">
-<meta property="og:title" content="Aires Refugio Serrano · Cabaña Algarrobos">
-<meta property="og:description" content="Cabaña de piedra y madera entre algarrobos en Villa La Bolsa, Córdoba. Pileta, parrilla y deck con vista a las sierras.">
-<meta property="og:image" content="https://aires-landing.vercel.app/assets/og-image.jpg">
-<meta property="og:image:secure_url" content="https://aires-landing.vercel.app/assets/og-image.jpg">
+<meta property="og:url" content="https://www.airesrefugioserrano.com.ar/">
+<meta property="og:title" content="Aires Refugio Serrano · Cabañas en Villa La Bolsa">
+<meta property="og:description" content="Cabañas de piedra, ladrillo y madera entre algarrobos en Villa La Bolsa, Córdoba. Pileta, parrilla y deck con vista a las sierras.">
+<meta property="og:image" content="https://www.airesrefugioserrano.com.ar/assets/og-image.jpg">
+<meta property="og:image:secure_url" content="https://www.airesrefugioserrano.com.ar/assets/og-image.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Logo de Aires Refugio Serrano sobre la Cabaña Algarrobos, de piedra y ladrillo entre flores">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Aires Refugio Serrano · Cabaña Algarrobos">
-<meta name="twitter:description" content="Cabaña de piedra y madera entre algarrobos en Villa La Bolsa, Córdoba. Pileta, parrilla y deck con vista a las sierras.">
-<meta name="twitter:image" content="https://aires-landing.vercel.app/assets/og-image.jpg">
+<meta name="twitter:title" content="Aires Refugio Serrano · Cabañas en Villa La Bolsa">
+<meta name="twitter:description" content="Cabañas de piedra, ladrillo y madera entre algarrobos en Villa La Bolsa, Córdoba. Pileta, parrilla y deck con vista a las sierras.">
+<meta name="twitter:image" content="https://www.airesrefugioserrano.com.ar/assets/og-image.jpg">
 <script src="assets/ddffac1e.js"></script>
 </head>
 <body>
@@ -392,13 +392,14 @@ body{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/20
 @media (max-width:640px){
   .mnav{display:block;margin-left:-20px}
   nav[data-nav]{padding:8px 8px 8px 20px!important;gap:28px!important}
-  .cb-doors{gap:10px!important}
-  .cb-door{gap:10px}
-  .cb-door-name{font-size:16px!important;letter-spacing:-.01em}
   .foot-note{text-align:left!important}
 }
 @media (max-width:760px){
   [data-parallax]{transform:none!important}
+}
+@media (max-width:899px){
+  .intro-photo{flex-basis:100%!important}
+  .intro-photo-frame{aspect-ratio:4/3!important;border-radius:28px!important;-webkit-mask-image:none!important;mask-image:none!important;box-shadow:var(--shadow-lg)}
 }
 @media (max-aspect-ratio:4/5){
   [data-hero-img]{inset:auto 0 0 0!important;height:132%!important;object-position:50% 100%!important}
@@ -411,7 +412,7 @@ body{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/20
 .cb-eyebrow::before{content:"";width:30px;height:1.5px;background:currentColor}
 .cb-head h2{margin:0;font-size:clamp(42px,5.8vw,84px);line-height:.98;color:var(--color-accent-900)}
 .cb-lead{margin:0;font-size:17px;line-height:1.7;color:var(--color-neutral-800);max-width:40ch}
-.cb-doors{max-width:1240px;margin:clamp(44px,6vw,80px) auto 0;padding:0 clamp(20px,5vw,64px) clamp(48px,6vw,88px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,3vw,48px);align-items:end}
+.cb-doors{max-width:1240px;margin:clamp(44px,6vw,80px) auto 0;padding:0 clamp(20px,5vw,64px) clamp(48px,6vw,88px);display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:clamp(12px,3vw,48px);align-items:end}
 .cb-door{all:unset;box-sizing:border-box;cursor:pointer;display:grid;gap:14px;justify-items:center;text-align:center;-webkit-tap-highlight-color:transparent}
 .cb-door:nth-child(2) .cb-arch{aspect-ratio:3/4.4}
 .cb-arch{position:relative;display:block;width:100%;aspect-ratio:3/4;border-radius:999px 999px 28px 28px;overflow:hidden;background:var(--color-surface);transition:box-shadow .5s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
@@ -426,6 +427,12 @@ body{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/20
 .cb-door:focus-visible .cb-arch{outline:2px solid var(--color-accent);outline-offset:6px}
 .cb-door-name{font-family:var(--font-heading);font-size:clamp(22px,2.6vw,38px);line-height:1;color:var(--color-accent-900)}
 .cb-door-sub{margin-top:-6px;font-size:14px;color:var(--color-neutral-700)}
+@media (max-width:899px){
+  .cb-doors{grid-auto-columns:clamp(150px,44vw,240px);gap:20px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-padding:0 clamp(20px,5vw,64px);padding-top:12px;scrollbar-width:none}
+  .cb-doors::-webkit-scrollbar{display:none}
+  .cb-door{scroll-snap-align:start;gap:12px}
+  .cb-door-name{font-size:24px;white-space:nowrap}
+}
 
 .cb-run{position:relative}
 .cb-stage{--cb-info:clamp(290px,29vw,420px);position:sticky;top:0;height:100vh;padding:10px}
@@ -542,7 +549,7 @@ body{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/20
   <div data-hero-content="1" style="position:absolute;left:0;right:0;bottom:16vh;padding:0 clamp(20px,5vw,64px);max-width:1240px;margin:0 auto;color:var(--color-neutral-100)">
     <p data-reveal="1" data-hero-item="1" style="margin:0 0 22px;display:flex;align-items:center;gap:10px;font-size:15px;font-weight:500;color:var(--color-neutral-100)"><span style="width:8px;height:8px;border-radius:50%;background:var(--color-accent-400);flex:none"></span>Villa La Bolsa, Córdoba</p>
     <h1 data-reveal="1" data-hero-item="1" data-delay="150" style="margin:0;font-family:var(--font-heading);font-weight:400;font-size:clamp(46px,7.4vw,112px);line-height:.98;letter-spacing:-.01em;text-shadow:0 2px 30px rgba(33,31,6,.35)">Aire de sierra,<br>tiempo lento.</h1>
-    <p data-reveal="1" data-hero-item="1" data-delay="320" style="margin:28px 0 0;max-width:46ch;font-size:clamp(16px,1.4vw,19px);line-height:1.6;color:var(--color-neutral-100);text-shadow:0 1px 16px rgba(33,31,6,.5)">Cabaña Algarrobos: piedra, ladrillo y madera entre algarrobos, a minutos del río Anisacate. Un refugio para desconectar en serio.</p>
+    <p data-reveal="1" data-hero-item="1" data-delay="320" style="margin:28px 0 0;max-width:46ch;font-size:clamp(16px,1.4vw,19px);line-height:1.6;color:var(--color-neutral-100);text-shadow:0 1px 16px rgba(33,31,6,.5)">Cabañas de piedra, ladrillo y madera entre algarrobos, a minutos del río Anisacate. Refugios para desconectar en serio.</p>
     <div data-reveal="1" data-hero-item="1" data-delay="480" style="display:flex;flex-wrap:wrap;gap:12px;margin-top:32px">
       <a href="#reservar" class="btn btn-primary" style="padding:14px 26px;font-size:16px">Consultar disponibilidad</a>
       <a href="#cabanas" style="display:inline-flex;align-items:center;padding:13px 24px;border-radius:999px;border:1.5px solid rgba(249,244,237,.7);color:var(--color-neutral-100);font-weight:600;font-size:16px;backdrop-filter:blur(8px);background:rgba(249,244,237,.08)" style-hover="background:rgba(249,244,237,.2)">Conocer las cabañas</a>
@@ -560,8 +567,8 @@ body{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/20
       <span class="tag tag-neutral" style="padding:8px 16px;font-size:14px">Pileta y parrilla</span>
     </div>
   </div>
-  <div style="flex:0 1 380px;min-width:0;margin:0 auto">
-    <div data-reveal="img" style="aspect-ratio:1;border-radius:50%;overflow:hidden;position:relative;-webkit-mask-image:radial-gradient(circle at center, #000 62%, transparent 71%);mask-image:radial-gradient(circle at center, #000 62%, transparent 71%)">
+  <div class="intro-photo" style="flex:0 1 380px;min-width:0;margin:0 auto">
+    <div data-reveal="img" class="intro-photo-frame" style="aspect-ratio:1;border-radius:50%;overflow:hidden;position:relative;-webkit-mask-image:radial-gradient(circle at center, #000 62%, transparent 71%);mask-image:radial-gradient(circle at center, #000 62%, transparent 71%)">
       <img data-parallax="0.08" data-zoom="1" src="assets/86c65c9f.jpg" alt="Comedor con luz cálida de la ventana" style="position:absolute;left:0;top:-12%;width:100%;height:124%;object-fit:cover">
     </div>
   </div>
@@ -808,7 +815,7 @@ body{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/20
     </div>
     <div style="display:flex;flex-wrap:wrap;gap:24px;align-items:end;justify-content:space-between;margin-top:clamp(90px,12vw,160px);padding-top:32px;border-top:1px solid rgba(249,244,237,.16)">
       <div style="width:min(300px,60vw);aspect-ratio:1802/708;background:var(--color-accent-300);-webkit-mask:url(&quot;assets/logo-aires.png&quot;) left center/contain no-repeat;mask:url(&quot;assets/logo-aires.png&quot;) left center/contain no-repeat"></div>
-      <p class="foot-note" style="margin:0;font-size:14px;line-height:1.6;color:var(--color-neutral-400);text-align:right">Cabaña Algarrobos · Villa La Bolsa, Córdoba, Argentina<br>© 2026 Aires Refugio Serrano</p>
+      <p class="foot-note" style="margin:0;font-size:14px;line-height:1.6;color:var(--color-neutral-400);text-align:right">Cabañas en Villa La Bolsa, Córdoba, Argentina<br>© 2026 Aires Refugio Serrano</p>
     </div>
   </div>
 </section>
